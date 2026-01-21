@@ -1,0 +1,35 @@
+spring:
+  application:
+    name: sse-consumer-demo
+
+  # Reactive Redis configuration
+  data:
+    redis:
+      host: localhost
+      port: 6379
+
+# SSE server configuration
+sse:
+  base-url: http://localhost:8000
+
+# AWS/LocalStack configuration
+aws:
+  region: us-east-1
+  sns:
+    endpoint: http://localhost:4566
+    topic-arn: arn:aws:sns:us-east-1:000000000000:alpaca-events
+
+# Cache configuration
+cache:
+  deduplication:
+    ttl-hours: 48
+
+# Logging configuration
+logging:
+  level:
+    com.example.sseconsumerdemo: DEBUG
+    com.example.sseconsumerdemo.infrastructure.source: DEBUG
+    com.example.sseconsumerdemo.core.pipeline: DEBUG
+    org.springframework.data.redis: INFO
+    reactor.netty: DEBUG
+    org.springframework.web.reactive.function.client: DEBUG
